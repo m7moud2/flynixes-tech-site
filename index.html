@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Flynixes Tech — Custom software development, MVP engineering, Docker, Kubernetes, Linux administration, and CI/CD pipelines for startups and growing businesses.">
+  <meta property="og:title" content="Flynixes Tech — Custom Software, MVP &amp; Cloud Engineering">
+  <meta property="og:description" content="Building scalable web, mobile, and cloud software products — turning bold ideas into reliable tech.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://m7moud2.github.io/flynixes-tech-site/">
+  <meta property="og:image" content="https://m7moud2.github.io/flynixes-tech-site/assets/flynixes-banner.jpg">
+  <title>Flynixes Tech — Custom Software, MVP &amp; Cloud Engineering</title>
+  <style>
+    :root {
+      --bg: #0b192c;
+      --bg-deep: #071120;
+      --surface: #122642;
+      --surface-alt: #0f2038;
+      --accent: #38bdf8;
+      --blue: #1d63ed;
+      --blue-hover: #154ec2;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(255, 255, 255, 0.2);
+      --error-bg: #3b0f17;
+      --error-ink: #fecaca;
+      --error-border: #f87171;
+      --ok-border: #4ade80;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: linear-gradient(165deg, var(--bg) 0%, var(--bg-deep) 100%);
+      min-block-size: 100dvh;
+      text-align: start;
+    }
+
+    img { display: block; max-inline-size: 100%; block-size: auto; }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      background: var(--accent);
+      color: #071120;
+      font-weight: 700;
+      border-radius: 0.5rem;
+      text-decoration: none;
+    }
+
+    .container {
+      inline-size: min(100% - 2rem, 72rem);
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+      padding-block: 1rem;
+      border-block-end: 1px solid var(--border);
+      background: rgba(7, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span { color: var(--accent); }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      display: inline-block;
+      min-block-size: 44px;
+    }
+
+    nav a:hover { background: rgba(255, 255, 255, 0.1); }
+
+    :where(a, button, input, select, textarea, summary):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .hero {
+      padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.25rem 0.85rem;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+      margin-block-end: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(1.95rem, 1.25rem + 2.7vw, 3.25rem);
+      line-height: 1.18;
+      margin: 0 0 1rem;
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 1.05rem + 1.3vw, 2.1rem);
+      line-height: 1.25;
+      margin: 0 0 0.75rem;
+      text-wrap: balance;
+    }
+
+    h3 { font-size: 1.15rem; margin: 0 0 0.5rem; color: var(--accent); }
+    p, li { text-wrap: pretty; max-inline-size: 62ch; }
+
+    .lead { color: var(--muted); font-size: 1.06rem; margin: 0 0 1.5rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-end: 1rem; }
+    .status-note { font-size: 0.92rem; color: var(--accent); margin: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 48px;
+      padding: 0.75rem 1.4rem;
+      border-radius: 0.65rem;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary { background: var(--blue); color: #ffffff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-secondary { background: transparent; color: var(--ink); border-color: var(--accent); }
+    .btn-secondary:hover { background: rgba(56, 189, 248, 0.14); }
+    .btn:disabled { opacity: 0.7; cursor: wait; }
+
+    .hero-visual img {
+      inline-size: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 1.1rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
+    }
+
+    section {
+      padding-block: clamp(2.25rem, 1.5rem + 2.5vw, 3.75rem);
+      border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .section-intro { color: var(--muted); margin: 0 0 1.5rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.95rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .card p { margin: 0; color: var(--muted); }
+    .card ul { margin: 0.4rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: 0.35rem; color: var(--muted); }
+    .card a { color: var(--accent); font-weight: 600; margin-block-start: auto; padding-block-start: 0.4rem; }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-block-start: 0.25rem;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 800;
+      margin-block-end: 0.35rem;
+    }
+
+    .faq-list { display: grid; gap: 0.85rem; max-inline-size: 52rem; }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.35rem 1.2rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      min-block-size: 48px;
+      display: flex;
+      align-items: center;
+      color: var(--ink);
+    }
+
+    details p { margin: 0 0 1rem; color: var(--muted); }
+
+    .form-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+      max-inline-size: 44rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.3rem;
+      margin-block-end: 1.35rem;
+    }
+
+    label, legend { font-weight: 700; color: var(--ink); }
+    .hint { color: var(--muted); font-size: 0.9rem; }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-block-size: 48px;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.6rem;
+      border: 2px solid var(--border);
+      background: var(--bg-deep);
+      color: var(--ink);
+      inline-size: 100%;
+    }
+
+    textarea { resize: vertical; min-block-size: 6.5rem; }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem 1.2rem;
+      margin: 0 0 1.35rem;
+    }
+
+    .radio-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-block-size: 44px;
+    }
+
+    .radio-row input[type="radio"] {
+      inline-size: 1.15rem;
+      block-size: 1.15rem;
+      accent-color: var(--accent);
+    }
+
+    .error-msg {
+      display: none;
+      color: var(--error-ink);
+      font-size: 0.9rem;
+      margin-block-start: 0.25rem;
+    }
+
+    :is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+    }
+
+    :is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
+    :is(:user-valid, .user-valid-fallback) { border-color: var(--ok-border); }
+
+    .form-status {
+      margin-block-start: 1.5rem;
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      background: var(--bg-deep);
+      border: 2px solid var(--accent);
+    }
+
+    .status-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: 1rem; }
+
+    .hp-field {
+      position: absolute;
+      inset-inline-start: -9999px;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+    }
+
+    footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      background: var(--bg-deep);
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-block-start: 0.5rem; }
+    footer a { color: var(--accent); }
+
+    @media (pointer: coarse) {
+      input[type="text"], input[type="email"], select, textarea, .btn, summary {
+        min-block-size: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header>
+    <div class="container header-bar">
+      <a class="brand" href="#top">Flynixes <span>Tech</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#work">Proof of Work</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#inquiry">Start a Project</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Cairo, Egypt · Remote Worldwide</span>
+        <h1 id="main-heading" tabindex="-1">Building Scalable Software &amp; Cloud Products That Actually Ship</h1>
+        <p class="lead">
+          <strong>Flynixes Tech</strong> partners with founders, startups, and growing teams to design, build, and deploy MVPs, custom web/mobile apps, and production-ready Docker, Linux, and CI/CD infrastructure without heavy agency overhead.
+        </p>
+        <div class="cta-row">
+          <a href="#inquiry" class="btn btn-primary">Request a Project Scope</a>
+          <a href="#work" class="btn btn-secondary">Explore Real Work</a>
+        </div>
+        <p class="status-note">Available for MVP builds, DevOps setups, and technical partnerships.</p>
+      </div>
+      <div class="hero-visual">
+        <img src="./assets/flynixes-post-visual.jpg" alt="Architecture graphic showing MVP and Apps, Cloud and DevOps, and Scalable Systems pillars">
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>Core Services &amp; Deliverables</h2>
+      <p class="section-intro">Practical software engineering paired with hands-on infrastructure and DevOps discipline.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>MVP &amp; Custom Apps</h3>
+          <p>Turn an early-stage product idea into a working, testable product built for real users.</p>
+          <ul>
+            <li>Cross-platform Flutter mobile apps</li>
+            <li>Responsive web frontends &amp; dashboards</li>
+            <li>REST APIs &amp; structured relational databases</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>DevOps, Docker &amp; CI/CD</h3>
+          <p>Stop shipping manually. Automate builds, testing, and deployments cleanly.</p>
+          <ul>
+            <li>Multi-stage, non-root Dockerfiles &amp; Compose</li>
+            <li>GitHub Actions CI/CD &amp; smoke tests</li>
+            <li>Nginx reverse proxy &amp; Ubuntu/Linux hardening</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Kubernetes &amp; Monitoring</h3>
+          <p>Know when services degrade before your users tell you.</p>
+          <ul>
+            <li>Declarative K8s manifests, PVCs &amp; health probes</li>
+            <li>Automated YAML validation (<code>kubeconform</code>)</li>
+            <li>Prometheus, Grafana &amp; Alertmanager stacks</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="process">
+      <h2>How We Work</h2>
+      <p class="section-intro">A transparent four-step workflow designed to eliminate surprises.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="step-badge" aria-hidden="true">1</div>
+          <h3>Scope &amp; Architecture</h3>
+          <p>We align on your business goal, core user flow, timeline, and stack before writing code.</p>
+        </article>
+        <article class="card">
+          <div class="step-badge" aria-hidden="true">2</div>
+          <h3>Iterative Build</h3>
+          <p>Clean, modular implementation with regular working previews so you track real progress.</p>
+        </article>
+        <article class="card">
+          <div class="step-badge" aria-hidden="true">3</div>
+          <h3>Containerize &amp; Deploy</h3>
+          <p>Dockerized environments, automated CI checks, SSL, and production health verification.</p>
+        </article>
+        <article class="card">
+          <div class="step-badge" aria-hidden="true">4</div>
+          <h3>Handover &amp; Support</h3>
+          <p>Clear documentation, repository ownership, and optional ongoing maintenance.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Verified Public Work &amp; Product Concepts</h2>
+      <p class="section-intro">Real public repositories and active venture designs you can inspect directly right now.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Docker 3-Tier Web App</h3>
+          <p>Nginx reverse proxy + Flask/Gunicorn API + PostgreSQL with persistent volume, health checks, and CI.</p>
+          <div class="tag-row"><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">PostgreSQL</span></div>
+          <a href="https://github.com/m7moud2/docker-3tier-app" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </article>
+        <article class="card">
+          <h3>Kubernetes First App</h3>
+          <p>Declarative manifests (Namespace, ConfigMap, Secret, PVC, Probes) with <code>kubeconform</code> CI validation.</p>
+          <div class="tag-row"><span class="tag">Kubernetes</span><span class="tag">GitHub Actions</span></div>
+          <a href="https://github.com/m7moud2/k8s-first-app" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </article>
+        <article class="card">
+          <h3>Microservices &amp; Observability</h3>
+          <p>Multi-service Docker Compose &amp; K8s deployment paired with Prometheus, Grafana, and Alertmanager.</p>
+          <div class="tag-row"><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
+          <a href="https://github.com/m7moud2/online-boutique-deployment" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </article>
+        <article class="card">
+          <h3>ApexPOS Live Demo</h3>
+          <p>Interactive retail point-of-sale web demo showing clean, practical business workflow UI.</p>
+          <div class="tag-row"><span class="tag">Web App</span><span class="tag">Business UI</span></div>
+          <a href="https://github.com/m7moud2/apexpos-live-demo" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </article>
+        <article class="card">
+          <h3>TapGo | تاب جو (Venture)</h3>
+          <p>Smart Mobility &amp; Transit FinTech concept unifying Metro, Monorail, and BRT ticketing with QR/NFC.</p>
+          <div class="tag-row"><span class="tag">FinTech</span><span class="tag">Mobility</span></div>
+          <a href="https://m7moud2.github.io/tapgo-egypt/" target="_blank" rel="noopener noreferrer">Visit TapGo Website</a>
+        </article>
+        <article class="card">
+          <h3>EjariApp | إيجاري (Venture)</h3>
+          <p>PropTech residential leasing concept connecting landlords and tenants with clear, transparent flows.</p>
+          <div class="tag-row"><span class="tag">PropTech</span><span class="tag">Product Design</span></div>
+          <a href="https://m7moud2.github.io/ejariapp-egypt/" target="_blank" rel="noopener noreferrer">Visit EjariApp Website</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Can I hire Flynixes Tech for DevOps or Docker setup only?</summary>
+          <p>Yes. Many teams reach out specifically to containerize an existing app, set up GitHub Actions CI/CD, harden an Ubuntu/Linux VPS, or configure monitoring with Prometheus and Grafana.</p>
+        </details>
+        <details>
+          <summary>Who owns the code and infrastructure?</summary>
+          <p>You retain full ownership of the repository, Dockerfiles, deployment configs, and documentation upon delivery.</p>
+        </details>
+        <details>
+          <summary>How do we start and get a quote?</summary>
+          <p>Submit a brief summary in the form below or message us on LinkedIn. We reply with clarifying questions, suggested milestones, and a realistic scope estimate.</p>
+        </details>
+        <details>
+          <summary>Do you work with international or remote clients?</summary>
+          <p>Yes — based in Cairo, Egypt and collaborating remotely with founders and teams across MENA and worldwide.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="inquiry">
+      <div class="form-wrap">
+        <h2 id="inquiry-heading">Start a Project or DevOps Engagement</h2>
+        <p class="hint">Share a quick summary of what you're building and we'll follow up with next steps and a clear scope.</p>
+
+        <form action="mailto:m7moud3bdelkawy@gmail.com" method="POST" enctype="text/plain" aria-labelledby="inquiry-heading"
+              data-waitlist-form data-brand="Flynixes Tech" data-recipient="m7moud3bdelkawy@gmail.com"
+              data-linkedin="https://www.linkedin.com/company/flynixes-tech/" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="fx-hp">Leave this field empty</label>
+            <input type="text" id="fx-hp" name="company_website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <fieldset>
+            <legend>What do you need help with?</legend>
+            <div class="radio-row">
+              <input type="radio" id="fx-mvp" name="service" value="MVP / Web or Mobile App" checked>
+              <label for="fx-mvp">MVP / Web or Mobile App</label>
+            </div>
+            <div class="radio-row">
+              <input type="radio" id="fx-devops" name="service" value="Docker / CI/CD / Linux Setup">
+              <label for="fx-devops">Docker / CI/CD / Linux Setup</label>
+            </div>
+            <div class="radio-row">
+              <input type="radio" id="fx-partner" name="service" value="Technical Partnership / Ongoing Support">
+              <label for="fx-partner">Technical Partnership / Ongoing Support</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="fx-name">Full Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="fx-name" name="name" required autocomplete="name" enterkeyhint="next" data-error="fx-name-err">
+            <div id="fx-name-err" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> Please enter your name.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fx-email">Work Email <span aria-hidden="true">*</span></label>
+            <span id="fx-email-hint" class="hint">Format: you@company.com</span>
+            <input type="email" id="fx-email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="fx-email-hint" data-error="fx-email-err">
+            <div id="fx-email-err" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> Enter an email address in the format you@company.com.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fx-brief">Project Summary &amp; Timeline <span aria-hidden="true">*</span></label>
+            <textarea id="fx-brief" name="brief" required maxlength="600" data-error="fx-brief-err"></textarea>
+            <div id="fx-brief-err" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> Please add a brief description of your project.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Prepare Project Inquiry</button>
+
+          <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Flynixes Tech</strong> — Custom Software, MVP &amp; Cloud Engineering — Cairo, Egypt · 2026</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/company/flynixes-tech/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/m7moud2" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://hub.docker.com/u/m7moud3bdelkawy" target="_blank" rel="noopener noreferrer">Docker Hub</a>
+        <a href="mailto:m7moud3bdelkawy@gmail.com">m7moud3bdelkawy@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./shared-form.js" defer></script>
+</body>
+</html>
