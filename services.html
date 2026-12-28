@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flynixes Tech — Capabilities &amp; Engagement Sheet</title>
+  <link rel="icon" type="image/jpeg" href="./assets/flynixes-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#060d1a; --surface:#0e1c34; --blue:#2563eb; --cyan:#38bdf8; --ink:#f8fafc; --muted:#cbd5e1; --border:rgba(148,163,184,0.22); }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Plus Jakarta Sans", system-ui, sans-serif; background:var(--bg); color:var(--ink); line-height:1.58; padding:1.5rem 1rem; }
+    .toolbar { max-inline-size:52rem; margin:0 auto 1rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; }
+    .btn { font:inherit; font-weight:700; min-block-size:44px; padding:0.55rem 1.15rem; border-radius:0.6rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); text-decoration:none; cursor:pointer; display:inline-flex; align-items:center; }
+    .btn-primary { background:var(--blue); border-color:var(--blue); }
+    .sheet { max-inline-size:52rem; margin:0 auto; background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:clamp(1.75rem, 3vw, 2.75rem); }
+    .head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; border-block-end:1px solid var(--border); padding-block-end:1rem; margin-block-end:1.35rem; }
+    .brand { display:flex; align-items:center; gap:0.85rem; }
+    .brand img { inline-size:3rem; block-size:3rem; border-radius:0.65rem; aspect-ratio:1/1; object-fit:cover; }
+    h1 { margin:0; font-size:1.5rem; }
+    h2 { margin:1.3rem 0 0.5rem; font-size:1.08rem; color:var(--cyan); font-family:"JetBrains Mono", monospace; }
+    p, li { margin:0 0 0.45rem; color:var(--muted); font-size:0.95rem; }
+    ul { margin:0; padding-inline-start:1.25rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-block:0.85rem; }
+    .box { background:var(--bg); border:1px solid var(--border); border-radius:0.75rem; padding:1rem; }
+    .box strong { color:var(--ink); display:block; margin-block-end:0.35rem; }
+    a { color:var(--cyan); }
+    @media print { .toolbar { display:none; } body { padding:0; background:#060d1a; } .sheet { border:0; border-radius:0; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="./index.html">Back to Website</a>
+    <button type="button" class="btn btn-primary" id="print-btn">Save as PDF / Print</button>
+  </div>
+  <main class="sheet">
+    <div class="head">
+      <div class="brand">
+        <img src="./assets/flynixes-logo.jpg" alt="Flynixes Tech logo">
+        <div>
+          <h1>Flynixes Tech</h1>
+          <p style="margin:0; color:var(--cyan); font-weight:600;">Custom Software, MVP &amp; Cloud/DevOps Engineering</p>
+        </div>
+      </div>
+      <p style="margin:0;">Cairo, Egypt · Remote Worldwide</p>
+    </div>
+
+    <h2>// ENGAGEMENT PACKAGES</h2>
+    <div class="grid">
+      <div class="box">
+        <strong>DevOps &amp; Docker Sprint</strong>
+        <p>Multi-stage Dockerfile, Compose, Nginx/SSL, GitHub Actions CI/CD, Linux hardening, backups &amp; handover docs.</p>
+      </div>
+      <div class="box">
+        <strong>MVP Build Sprint</strong>
+        <p>Architecture scope, Flutter/Web app UI, backend API, relational DB, and live containerized deployment.</p>
+      </div>
+      <div class="box">
+        <strong>K8s &amp; Observability</strong>
+        <p>Declarative manifests, PVCs, Probes, <code>kubeconform</code> CI validation, Prometheus, Grafana &amp; Alertmanager.</p>
+      </div>
+    </div>
+
+    <h2>// VERIFIED PUBLIC REPOSITORIES</h2>
+    <ul>
+      <li><code>docker-3tier-app</code> — Nginx + Flask/Gunicorn + PostgreSQL: <a href="https://github.com/m7moud2/docker-3tier-app">github.com/m7moud2/docker-3tier-app</a></li>
+      <li><code>k8s-first-app</code> — K8s manifests + CI validation: <a href="https://github.com/m7moud2/k8s-first-app">github.com/m7moud2/k8s-first-app</a></li>
+      <li><code>online-boutique-deployment</code> — Microservices + monitoring: <a href="https://github.com/m7moud2/online-boutique-deployment">github.com/m7moud2/online-boutique-deployment</a></li>
+      <li><code>apexpos-live-demo</code> — Retail POS web UI: <a href="https://github.com/m7moud2/apexpos-live-demo">github.com/m7moud2/apexpos-live-demo</a></li>
+    </ul>
+
+    <h2>// CONTACT &amp; OWNERSHIP</h2>
+    <p>100% client code &amp; infrastructure ownership upon delivery. Typical milestone split: 50% kickoff / 50% on verified handover.</p>
+    <p>
+      <a href="https://m7moud2.github.io/flynixes-tech-site/">Website &amp; Scope Estimator</a> ·
+      <a href="https://www.linkedin.com/company/flynixes-tech/">LinkedIn</a> ·
+      <a href="https://hub.docker.com/u/m7moud3bdelkawy">Docker Hub</a> ·
+      <a href="mailto:m7moud3bdelkawy@gmail.com">m7moud3bdelkawy@gmail.com</a>
+    </p>
+  </main>
+  <script src="./print.js?v=1" defer></script>
+</body>
+</html>
