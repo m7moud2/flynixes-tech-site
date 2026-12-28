@@ -9,6 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://m7moud2.github.io/flynixes-tech-site/">
   <meta property="og:image" content="https://m7moud2.github.io/flynixes-tech-site/assets/flynixes-banner.jpg">
+  <link rel="icon" type="image/jpeg" href="./assets/flynixes-logo.jpg">
   <title>Flynixes Tech — Custom Software, MVP &amp; Cloud Engineering</title>
   <style>
     :root {
@@ -93,11 +94,23 @@
     }
 
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
       color: var(--ink);
       text-decoration: none;
       font-weight: 800;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       letter-spacing: 0.02em;
+    }
+
+    .brand img {
+      inline-size: 2.65rem;
+      block-size: 2.65rem;
+      border-radius: 0.65rem;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid var(--border);
     }
 
     .brand span { color: var(--accent); }
@@ -268,10 +281,18 @@
       cursor: pointer;
       font-weight: 700;
       min-block-size: 48px;
+      padding-block: 0.65rem;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      list-style: none;
       color: var(--ink);
     }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.35rem; font-weight: 700; line-height: 1; }
+    details[open] summary::after { content: "−"; }
 
     details p { margin: 0 0 1rem; color: var(--muted); }
 
@@ -387,7 +408,10 @@
 
   <header>
     <div class="container header-bar">
-      <a class="brand" href="#top">Flynixes <span>Tech</span></a>
+      <a class="brand" href="#top">
+        <img src="./assets/flynixes-logo.jpg" alt="Flynixes Tech logo">
+        <span>Flynixes <span>Tech</span></span>
+      </a>
       <nav aria-label="Primary">
         <ul>
           <li><a href="#services">Services</a></li>
