@@ -3,31 +3,156 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Flynixes Tech capabilities and engagement sheet — DevOps, Docker, CI/CD, Kubernetes, and MVP product engineering.">
   <title>Flynixes Tech — Capabilities &amp; Engagement Sheet</title>
   <link rel="icon" type="image/jpeg" href="./assets/flynixes-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#060d1a; --surface:#0e1c34; --blue:#2563eb; --cyan:#38bdf8; --ink:#f8fafc; --muted:#cbd5e1; --border:rgba(148,163,184,0.22); }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family:"Plus Jakarta Sans", system-ui, sans-serif; background:var(--bg); color:var(--ink); line-height:1.58; padding:1.5rem 1rem; }
-    .toolbar { max-inline-size:52rem; margin:0 auto 1rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; }
-    .btn { font:inherit; font-weight:700; min-block-size:44px; padding:0.55rem 1.15rem; border-radius:0.6rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); text-decoration:none; cursor:pointer; display:inline-flex; align-items:center; }
-    .btn-primary { background:var(--blue); border-color:var(--blue); }
-    .sheet { max-inline-size:52rem; margin:0 auto; background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:clamp(1.75rem, 3vw, 2.75rem); }
-    .head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; border-block-end:1px solid var(--border); padding-block-end:1rem; margin-block-end:1.35rem; }
-    .brand { display:flex; align-items:center; gap:0.85rem; }
-    .brand img { inline-size:3rem; block-size:3rem; border-radius:0.65rem; aspect-ratio:1/1; object-fit:cover; }
-    h1 { margin:0; font-size:1.5rem; }
-    h2 { margin:1.3rem 0 0.5rem; font-size:1.08rem; color:var(--cyan); font-family:"JetBrains Mono", monospace; }
-    p, li { margin:0 0 0.45rem; color:var(--muted); font-size:0.95rem; }
-    ul { margin:0; padding-inline-start:1.25rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-block:0.85rem; }
-    .box { background:var(--bg); border:1px solid var(--border); border-radius:0.75rem; padding:1rem; }
-    .box strong { color:var(--ink); display:block; margin-block-end:0.35rem; }
-    a { color:var(--cyan); }
-    @media print { .toolbar { display:none; } body { padding:0; background:#060d1a; } .sheet { border:0; border-radius:0; } }
+    :root {
+      --bg: #060d1a;
+      --surface: #0e1c34;
+      --card: #081224;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --cyan: #38bdf8;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 1.5rem 1rem;
+    }
+
+    a { color: var(--cyan); font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :where(a, button):focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+    .toolbar {
+      max-inline-size: 54rem;
+      margin: 0 auto 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 700;
+      min-block-size: 44px;
+      padding: 0.55rem 1.2rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: var(--surface);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:hover { background: #142849; text-decoration: none; }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+
+    .sheet {
+      max-inline-size: 54rem;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.1rem;
+      padding: clamp(1.5rem, 3vw, 2.6rem);
+    }
+
+    .head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-block-end: 1px solid var(--border);
+      padding-block-end: 1rem;
+      margin-block-end: 1.2rem;
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.85rem; }
+    .brand img { inline-size: 3.1rem; block-size: 3.1rem; border-radius: 0.7rem; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--border); }
+
+    h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+    h2 { margin: 1.25rem 0 0.6rem; font-size: 0.98rem; color: var(--cyan); font-family: "JetBrains Mono", monospace; letter-spacing: 0.03em; }
+    p, li { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 0.85rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0.75rem; }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.8rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .box.featured { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25); }
+    .badge { align-self: flex-start; font-size: 0.72rem; font-weight: 700; color: #060d1a; background: var(--cyan); padding: 0.14rem 0.5rem; border-radius: 999px; font-family: "JetBrains Mono", monospace; }
+    .box strong { color: var(--ink); font-size: 1rem; }
+    .meta { color: var(--cyan); font-size: 0.82rem; font-weight: 600; font-family: "JetBrains Mono", monospace; }
+
+    .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0.75rem; }
+    .proc { background: var(--card); border: 1px solid var(--border); border-inline-start: 3px solid var(--cyan); border-radius: 0.65rem; padding: 0.75rem 0.9rem; }
+    .proc strong { color: var(--ink); font-size: 0.9rem; display: block; margin-block-end: 0.2rem; }
+    .proc p { font-size: 0.84rem; }
+
+    .repo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .repo-card strong { color: var(--ink); display: block; font-size: 0.92rem; }
+    .repo-card span { color: var(--muted); font-size: 0.82rem; }
+    .repo-card a { flex: none; font-size: 0.84rem; white-space: nowrap; }
+
+    .cta-bar {
+      margin-block-start: 1.35rem;
+      background: var(--card);
+      border: 1.5px solid var(--cyan);
+      border-radius: 0.9rem;
+      padding: 1.15rem 1.25rem;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .contact-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.88rem; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    @page { size: A4 portrait; margin: 10mm; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .toolbar, .screen-only { display: none !important; }
+      html, body { padding: 0; background: #060d1a !important; }
+      .sheet { border: 0; border-radius: 0; padding: 8mm; max-inline-size: 100%; background: #0e1c34 !important; }
+      .box, .repo-card, .process-grid, .cta-bar { break-inside: avoid; page-break-inside: avoid; background: #081224 !important; }
+    }
   </style>
 </head>
 <body>
@@ -35,51 +160,127 @@
     <a class="btn" href="./index.html">Back to Website</a>
     <button type="button" class="btn btn-primary" id="print-btn">Save as PDF / Print</button>
   </div>
+
   <main class="sheet">
     <div class="head">
       <div class="brand">
         <img src="./assets/flynixes-logo.jpg" alt="Flynixes Tech logo">
         <div>
           <h1>Flynixes Tech</h1>
-          <p style="margin:0; color:var(--cyan); font-weight:600;">Custom Software, MVP &amp; Cloud/DevOps Engineering</p>
+          <p style="color:var(--cyan); font-weight:600;">Custom Software, MVP &amp; Cloud/DevOps Engineering</p>
         </div>
       </div>
-      <p style="margin:0;">Cairo, Egypt · Remote Worldwide</p>
+      <div style="text-align:end;">
+        <p style="color:var(--ink); font-weight:700;">Led by Mahmoud Abdelkawy</p>
+        <p style="font-size:0.84rem;">Cairo, Egypt · Remote Worldwide</p>
+      </div>
     </div>
 
     <h2>// ENGAGEMENT PACKAGES</h2>
-    <div class="grid">
-      <div class="box">
+    <div class="grid-3">
+      <div class="box featured">
+        <span class="badge">FASTEST ROI</span>
         <strong>DevOps &amp; Docker Sprint</strong>
+        <span class="meta">1–2 weeks · Custom Quote</span>
         <p>Multi-stage Dockerfile, Compose, Nginx/SSL, GitHub Actions CI/CD, Linux hardening, backups &amp; handover docs.</p>
       </div>
       <div class="box">
+        <span class="badge">FOR FOUNDERS</span>
         <strong>MVP Build Sprint</strong>
-        <p>Architecture scope, Flutter/Web app UI, backend API, relational DB, and live containerized deployment.</p>
+        <span class="meta">3–6 weeks · Custom Quote</span>
+        <p>Architecture scope, Flutter/Web app UI, backend API, relational DB &amp; live containerized deployment.</p>
       </div>
       <div class="box">
+        <span class="badge">SCALING</span>
         <strong>K8s &amp; Observability</strong>
+        <span class="meta">1–3 weeks · Custom Quote</span>
         <p>Declarative manifests, PVCs, Probes, <code>kubeconform</code> CI validation, Prometheus, Grafana &amp; Alertmanager.</p>
       </div>
     </div>
 
-    <h2>// VERIFIED PUBLIC REPOSITORIES</h2>
-    <ul>
-      <li><code>docker-3tier-app</code> — Nginx + Flask/Gunicorn + PostgreSQL: <a href="https://github.com/m7moud2/docker-3tier-app">github.com/m7moud2/docker-3tier-app</a></li>
-      <li><code>k8s-first-app</code> — K8s manifests + CI validation: <a href="https://github.com/m7moud2/k8s-first-app">github.com/m7moud2/k8s-first-app</a></li>
-      <li><code>online-boutique-deployment</code> — Microservices + monitoring: <a href="https://github.com/m7moud2/online-boutique-deployment">github.com/m7moud2/online-boutique-deployment</a></li>
-      <li><code>apexpos-live-demo</code> — Retail POS web UI: <a href="https://github.com/m7moud2/apexpos-live-demo">github.com/m7moud2/apexpos-live-demo</a></li>
-    </ul>
+    <h2>// HOW WE WORK</h2>
+    <div class="process-grid">
+      <div class="proc">
+        <strong>01 · Scope &amp; Plan</strong>
+        <p>Clear milestones, stack &amp; fixed quote before writing code.</p>
+      </div>
+      <div class="proc">
+        <strong>02 · Build &amp; CI</strong>
+        <p>Modular code, Docker builds &amp; verified preview deployments.</p>
+      </div>
+      <div class="proc">
+        <strong>03 · Handover</strong>
+        <p>100% client repo ownership, docs &amp; 50/50 milestone terms.</p>
+      </div>
+    </div>
 
-    <h2>// CONTACT &amp; OWNERSHIP</h2>
-    <p>100% client code &amp; infrastructure ownership upon delivery. Typical milestone split: 50% kickoff / 50% on verified handover.</p>
-    <p>
-      <a href="https://m7moud2.github.io/flynixes-tech-site/">Website &amp; Scope Estimator</a> ·
-      <a href="https://www.linkedin.com/company/flynixes-tech/">LinkedIn</a> ·
-      <a href="https://hub.docker.com/u/m7moud3bdelkawy">Docker Hub</a> ·
-      <a href="mailto:m7moud3bdelkawy@gmail.com">m7moud3bdelkawy@gmail.com</a>
-    </p>
+    <h2>// VERIFIED PUBLIC REPOSITORIES &amp; VENTURES</h2>
+    <div class="grid-2">
+      <div class="repo-card">
+        <div>
+          <strong>docker-3tier-app</strong>
+          <span>Nginx + Flask/Gunicorn + PostgreSQL + CI</span>
+        </div>
+        <a href="https://github.com/m7moud2/docker-3tier-app" target="_blank" rel="noopener noreferrer">View Repo →</a>
+      </div>
+      <div class="repo-card">
+        <div>
+          <strong>k8s-first-app</strong>
+          <span>K8s manifests + kubeconform CI</span>
+        </div>
+        <a href="https://github.com/m7moud2/k8s-first-app" target="_blank" rel="noopener noreferrer">View Repo →</a>
+      </div>
+      <div class="repo-card">
+        <div>
+          <strong>online-boutique-deployment</strong>
+          <span>Microservices + Prometheus/Grafana</span>
+        </div>
+        <a href="https://github.com/m7moud2/online-boutique-deployment" target="_blank" rel="noopener noreferrer">View Repo →</a>
+      </div>
+      <div class="repo-card">
+        <div>
+          <strong>apexpos-live-demo</strong>
+          <span>Interactive retail POS web UI</span>
+        </div>
+        <a href="https://github.com/m7moud2/apexpos-live-demo" target="_blank" rel="noopener noreferrer">View Repo →</a>
+      </div>
+      <div class="repo-card">
+        <div>
+          <strong>TapGo | تاب جو (Venture)</strong>
+          <span>Smart Mobility &amp; Transit FinTech UX</span>
+        </div>
+        <a href="https://m7moud2.github.io/tapgo-egypt/" target="_blank" rel="noopener noreferrer">Live Site →</a>
+      </div>
+      <div class="repo-card">
+        <div>
+          <strong>EjariApp | إيجاري (Venture)</strong>
+          <span>PropTech residential leasing UX</span>
+        </div>
+        <a href="https://m7moud2.github.io/ejariapp-egypt/" target="_blank" rel="noopener noreferrer">Live Site →</a>
+      </div>
+    </div>
+
+    <section class="cta-bar">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+        <div>
+          <strong style="font-size:1.05rem; color:var(--ink);">Ready to ship cleanly? Request a tailored scope &amp; quote.</strong>
+          <p style="font-size:0.86rem;">100% client code &amp; infrastructure ownership · 50% kickoff / 50% on verified handover.</p>
+        </div>
+        <div class="cta-actions screen-only">
+          <a class="btn btn-primary" href="./index.html#inquiry">Request a Quote</a>
+          <a class="btn" href="https://wa.me/201069813210" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:m7moud3bdelkawy@gmail.com">m7moud3bdelkawy@gmail.com</a>
+        <a href="https://wa.me/201069813210" target="_blank" rel="noopener noreferrer">+20 106 981 3210</a>
+        <a href="https://m7moud2.github.io/flynixes-tech-site/">Website &amp; Scope Estimator</a>
+        <a href="https://www.linkedin.com/company/flynixes-tech/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://hub.docker.com/u/m7moud3bdelkawy" target="_blank" rel="noopener noreferrer">Docker Hub</a>
+      </div>
+    </section>
   </main>
-  <script src="./print.js?v=1" defer></script>
+
+  <script src="./print.js?v=2" defer></script>
 </body>
 </html>
