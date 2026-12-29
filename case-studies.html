@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Real engineering case studies from Flynixes Tech — Docker 3-tier stack, Kubernetes CI validation, and Prometheus/Grafana observability.">
+  <meta property="og:title" content="Flynixes Tech — Technical Case Studies">
+  <meta property="og:description" content="Inspect verified public repositories and production architecture blueprints built with Docker, Nginx, PostgreSQL, Kubernetes, and Prometheus/Grafana.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://m7moud2.github.io/flynixes-tech-site/case-studies.html">
+  <meta property="og:image" content="https://m7moud2.github.io/flynixes-tech-site/assets/flynixes-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flynixes Tech — Technical Case Studies">
+  <meta name="twitter:description" content="Public DevOps, Docker, Kubernetes &amp; Observability architectures you can verify directly on GitHub.">
+  <meta name="twitter:image" content="https://m7moud2.github.io/flynixes-tech-site/assets/flynixes-banner.jpg">
+  <link rel="icon" type="image/jpeg" href="./assets/flynixes-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>Flynixes Tech — Technical Case Studies</title>
+  <style>
+    :root {
+      --bg: #060d1a;
+      --surface: #0e1c34;
+      --card: #081224;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --cyan: #38bdf8;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(148, 163, 184, 0.2);
+      --border-bright: rgba(56, 189, 248, 0.42);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      color: var(--ink);
+      line-height: 1.6;
+      min-block-size: 100dvh;
+    }
+    a { color: var(--cyan); font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :where(a, button):focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .container { inline-size: min(100% - 2rem, 70rem); margin-inline: auto; }
+    header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+      background: rgba(6, 13, 26, 0.9);
+      backdrop-filter: blur(10px);
+      border-block-end: 1px solid var(--border);
+      padding-block: 0.9rem;
+    }
+    .header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--ink); font-weight: 800; font-size: 1.18rem; }
+    .brand:hover { text-decoration: none; }
+    .brand img { inline-size: 2.5rem; block-size: 2.5rem; border-radius: 0.6rem; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--border); }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    nav a { color: var(--muted); padding: 0.45rem 0.75rem; border-radius: 0.5rem; display: inline-flex; align-items: center; min-block-size: 42px; }
+    nav a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); text-decoration: none; }
+
+    main { padding-block: clamp(2.5rem, 1.75rem + 3vw, 4.25rem); }
+    .kicker { color: var(--cyan); font-size: 0.85rem; font-weight: 600; display: block; margin-block-end: 0.4rem; }
+    h1 { font-size: clamp(1.9rem, 1.25rem + 2.5vw, 3rem); line-height: 1.16; margin: 0 0 0.85rem; text-wrap: balance; }
+    .lead { color: var(--muted); font-size: 1.05rem; max-inline-size: 64ch; margin: 0 0 2.5rem; }
+
+    .study {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.2rem;
+      padding: clamp(1.4rem, 1rem + 2vw, 2.25rem);
+      margin-block-end: 1.75rem;
+      display: grid;
+      gap: 1.1rem;
+    }
+    .study.featured { border-color: var(--border-bright); }
+    .study-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem; border-block-end: 1px solid var(--border); padding-block-end: 0.85rem; }
+    .study h2 { margin: 0; font-size: clamp(1.3rem, 1.05rem + 1vw, 1.7rem); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { font-size: 0.75rem; font-weight: 600; padding: 0.18rem 0.55rem; border-radius: 999px; background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.3); }
+
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 0.8rem; padding: 1.1rem; }
+    .panel h3 { margin: 0 0 0.4rem; font-size: 0.92rem; color: var(--cyan); font-family: "JetBrains Mono", monospace; }
+    .panel p, .panel li { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .panel ul { margin: 0; padding-inline-start: 1.15rem; display: grid; gap: 0.35rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 46px;
+      padding: 0.65rem 1.3rem;
+      border-radius: 0.65rem;
+      font: inherit;
+      font-weight: 700;
+      border: 1px solid var(--border-bright);
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .btn:hover { background: #142849; text-decoration: none; }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    .cta-panel {
+      background: var(--card);
+      border: 1.5px solid var(--cyan);
+      border-radius: 1.1rem;
+      padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      margin-block-start: 2rem;
+    }
+    .cta-panel h2 { margin: 0 0 0.3rem; font-size: 1.35rem; }
+    .cta-panel p { margin: 0; color: var(--muted); }
+
+    footer { border-block-start: 1px solid var(--border); padding-block: 1.75rem; color: var(--muted); font-size: 0.92rem; background: #040914; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-bar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/flynixes-logo.jpg" alt="Flynixes Tech logo">
+        <span>Flynixes <span style="color:var(--cyan);">Tech</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./services.html">Capabilities (PDF)</a></li>
+          <li><a href="./index.html#estimator">Scope Estimator</a></li>
+          <li><a href="./index.html#inquiry">Start a Project</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="kicker mono">// TECHNICAL CASE STUDIES</span>
+    <h1>Verified architectures you can inspect line by line</h1>
+    <p class="lead">Every blueprint below links to a public repository — showing how Flynixes Tech approaches containerization, CI/CD automation, Kubernetes reliability, and observability.</p>
+
+    <article class="study featured">
+      <div class="study-head">
+        <h2>01 · Production-Ready Docker 3-Tier Web Stack</h2>
+        <div class="tag-row"><span class="tag mono">Docker</span><span class="tag mono">Nginx</span><span class="tag mono">Gunicorn</span><span class="tag mono">PostgreSQL</span></div>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <h3>// PROBLEM</h3>
+          <p>Web apps deployed directly on a single host frequently fail across environments, run as root, and lack automated health checks or reproducible builds.</p>
+        </div>
+        <div class="panel">
+          <h3>// IMPLEMENTATION</h3>
+          <ul>
+            <li>Multi-stage <code>python:3.12-slim</code> image running as non-root.</li>
+            <li>Nginx reverse proxy routing traffic to Flask/Gunicorn API.</li>
+            <li>PostgreSQL with persistent named volume &amp; <code>pg_isready</code> check.</li>
+            <li>GitHub Actions CI pipeline verifying container builds &amp; <code>/health</code>.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>// VALUE FOR CLIENTS</h3>
+          <p>One-command local &amp; server startup, smaller attack surface, persistent data safety, and automated build verification before deployment.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/m7moud2/docker-3tier-app" target="_blank" rel="noopener noreferrer">Inspect docker-3tier-app on GitHub →</a>
+        <a class="btn" href="https://wa.me/201069813210?text=Hi%20Flynixes%20Tech%2C%20I%27d%20like%20a%20similar%20Docker%203-tier%20setup%20for%20my%20app." target="_blank" rel="noopener noreferrer">Request Similar Setup</a>
+      </div>
+    </article>
+
+    <article class="study">
+      <div class="study-head">
+        <h2>02 · Declarative Kubernetes Deployment with CI Validation</h2>
+        <div class="tag-row"><span class="tag mono">Kubernetes</span><span class="tag mono">GitHub Actions</span><span class="tag mono">kubeconform</span></div>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <h3>// PROBLEM</h3>
+          <p>Manual manifest edits and missing health probes cause broken rollouts, lost pod state, and silent outages in cluster deployments.</p>
+        </div>
+        <div class="panel">
+          <h3>// IMPLEMENTATION</h3>
+          <ul>
+            <li>Namespace-isolated API + PostgreSQL manifests (ConfigMap, Secret, PVC).</li>
+            <li>2-replica Deployment with readiness/liveness probes &amp; resource limits.</li>
+            <li>Automated YAML schema validation in CI via <code>kubeconform</code>.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>// VALUE FOR CLIENTS</h3>
+          <p>Bad manifests are caught automatically in CI before touching the cluster, and workloads recover cleanly with defined resource guardrails.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/m7moud2/k8s-first-app" target="_blank" rel="noopener noreferrer">Inspect k8s-first-app on GitHub →</a>
+        <a class="btn" href="https://wa.me/201069813210?text=Hi%20Flynixes%20Tech%2C%20we%20need%20help%20with%20Kubernetes%20manifests%20and%20CI%20validation." target="_blank" rel="noopener noreferrer">Discuss K8s Readiness</a>
+      </div>
+    </article>
+
+    <article class="study">
+      <div class="study-head">
+        <h2>03 · Polyglot Microservices &amp; Observability Stack</h2>
+        <div class="tag-row"><span class="tag mono">Prometheus</span><span class="tag mono">Grafana</span><span class="tag mono">Alertmanager</span><span class="tag mono">Compose / K8s</span></div>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <h3>// PROBLEM</h3>
+          <p>Running multiple services without centralized metrics and alerts forces teams to discover outages only after customers report them.</p>
+        </div>
+        <div class="panel">
+          <h3>// IMPLEMENTATION</h3>
+          <ul>
+            <li>Deployment of 11 polyglot microservices via Docker Compose &amp; K8s (PVC for Redis Cart).</li>
+            <li>Paired Prometheus scraping, Grafana dashboards &amp; Alertmanager routing.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>// VALUE FOR CLIENTS</h3>
+          <p>Proactive visibility into service health and resource behavior across distributed containers before downtime impacts users.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/m7moud2/online-boutique-deployment" target="_blank" rel="noopener noreferrer">Inspect online-boutique-deployment →</a>
+        <a class="btn" href="https://github.com/m7moud2/taskflow-docker-api" target="_blank" rel="noopener noreferrer">View taskflow-docker-api →</a>
+      </div>
+    </article>
+
+    <section class="cta-panel">
+      <div>
+        <h2>Need a similar setup or MVP built cleanly?</h2>
+        <p>Start with our interactive Scope Estimator or send a quick note on WhatsApp.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="./index.html#estimator">Try Scope Estimator</a>
+        <a class="btn" href="https://wa.me/201069813210?text=Hi%20Flynixes%20Tech%2C%20I%20reviewed%20your%20case%20studies%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem;">
+      <span><strong>Flynixes Tech</strong> — Led by Mahmoud Abdelkawy — Cairo, Egypt · 2026</span>
+      <span><a href="https://www.linkedin.com/company/flynixes-tech/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="mailto:m7moud3bdelkawy@gmail.com">m7moud3bdelkawy@gmail.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
