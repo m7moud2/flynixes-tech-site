@@ -9,10 +9,34 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://m7moud2.github.io/flynixes-tech-site/">
   <meta property="og:image" content="https://m7moud2.github.io/flynixes-tech-site/assets/flynixes-banner.jpg">
+  <link rel="canonical" href="https://m7moud2.github.io/flynixes-tech-site/">
   <link rel="icon" type="image/jpeg" href="./assets/flynixes-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Flynixes Tech",
+    "url": "https://m7moud2.github.io/flynixes-tech-site/",
+    "logo": "https://m7moud2.github.io/flynixes-tech-site/assets/flynixes-logo.jpg",
+    "sameAs": [
+      "https://www.linkedin.com/company/flynixes-tech/",
+      "https://github.com/m7moud2",
+      "https://hub.docker.com/u/m7moud3bdelkawy"
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Mahmoud Mohamed Abdelkawy"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Cairo",
+      "addressCountry": "EG"
+    }
+  }
+  </script>
   <title>Flynixes Tech — Custom Software, MVP &amp; Cloud Engineering</title>
   <style>
     :root {
@@ -40,7 +64,7 @@
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: "Plus Jakarta Sans", "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
       font-size: 1rem;
       line-height: 1.6;
       color: var(--ink);
@@ -489,6 +513,40 @@
     .est-duration { font-size: 1.2rem; font-weight: 800; color: var(--ink); margin: 0; }
     .est-output ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.4rem; color: var(--muted); font-size: 0.93rem; }
 
+    /* Language Switcher, Terminal Header & Architecture Explorer (v5) */
+    html[lang="ar"] body { font-family: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif; }
+    .lang-btn {
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      min-block-size: 40px;
+      padding: 0.35rem 0.8rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border-bright);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--cyan);
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: rgba(56, 189, 248, 0.2); }
+
+    .term-wrap { margin-block-start: 0.5rem; border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; background: #040914; }
+    .term-bar { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.75rem; background: rgba(255, 255, 255, 0.04); border-block-end: 1px solid var(--border); font-size: 0.75rem; color: var(--muted); }
+    .copy-btn { font: inherit; font-size: 0.75rem; font-weight: 600; color: var(--cyan); background: transparent; border: 1px solid var(--border-bright); border-radius: 0.4rem; padding: 0.2rem 0.55rem; cursor: pointer; min-block-size: 28px; }
+    .term-wrap .terminal { border: 0; border-radius: 0; margin: 0; }
+
+    .arch-shell { background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--radius-lg); padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); }
+    .tablist { display: flex; overflow-x: auto; gap: 0.5rem; border-block-end: 1px solid var(--border); margin-block-end: 1.5rem; }
+    .tablist button { position: relative; flex: none; background: transparent; border: 0; font: inherit; font-weight: 700; color: var(--muted); padding: 0.7rem 1.1rem; min-block-size: 48px; cursor: pointer; }
+    .tablist button[aria-selected="true"] { color: var(--cyan); }
+    .tablist button[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 0 -1px; border-block-end: 3px solid var(--cyan); }
+    .flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; direction: ltr; margin-block-end: 1.25rem; }
+    .flow-node { background: #040914; border: 1px solid var(--border-bright); border-radius: 0.7rem; padding: 0.65rem 0.95rem; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+    .flow-arrow { color: var(--cyan); font-weight: 800; }
+    .arch-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin-block-end: 1.1rem; }
+    .arch-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 0.8rem; padding: 1.1rem; }
+    .arch-box strong { color: var(--cyan); display: block; margin-block-end: 0.3rem; font-size: 0.9rem; }
+    .arch-box p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
     @media (pointer: coarse) {
       input[type="text"], input[type="email"], textarea, .btn, summary { min-block-size: 52px; }
     }
@@ -505,13 +563,14 @@
       </a>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#packages">Packages</a></li>
-          <li><a href="./case-studies.html">Case Studies</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#inquiry">Start a Project</a></li>
+          <li><a href="#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="#architecture" data-i18n="nav.arch">Blueprints</a></li>
+          <li><a href="#packages" data-i18n="nav.packages">Packages</a></li>
+          <li><a href="./case-studies.html" data-i18n="nav.cases">Case Studies</a></li>
+          <li><a href="#inquiry" data-i18n="nav.start">Start a Project</a></li>
         </ul>
       </nav>
+      <button type="button" id="lang-toggle" class="lang-btn" aria-label="تبديل اللغة إلى العربية">عربي</button>
     </div>
   </header>
 
@@ -519,16 +578,16 @@
     <div class="hero-wrap">
       <section class="container hero">
         <div>
-          <span class="eyebrow mono">Cairo, Egypt · Remote Worldwide</span>
-          <h1 id="main-heading" tabindex="-1"><span class="gradient-text">From Idea to Production</span> — Software &amp; Cloud That Actually Ship</h1>
-          <p class="lead">
+          <span class="eyebrow mono" data-i18n="hero.eyebrow">Cairo, Egypt · Remote Worldwide</span>
+          <h1 id="main-heading" tabindex="-1" data-i18n="hero.h1">From Idea to Production — Software &amp; Cloud That Actually Ship</h1>
+          <p class="lead" data-i18n="hero.lead">
             <strong>Flynixes Tech</strong> partners with startup founders and engineering teams to build MVPs, custom web/mobile apps, and automated Docker, Linux, and CI/CD infrastructure without heavy agency overhead.
           </p>
           <div class="cta-row">
-            <a href="#inquiry" class="btn btn-primary">Request a Project Scope</a>
-            <a href="./services.html" class="btn btn-secondary">Capabilities Sheet (PDF)</a>
+            <a href="#inquiry" class="btn btn-primary" data-i18n="hero.cta1">Request a Project Scope</a>
+            <a href="./services.html" class="btn btn-secondary" data-i18n="hero.cta2">Capabilities Sheet (PDF)</a>
           </div>
-          <p class="status-note"><span class="status-dot" aria-hidden="true"></span>Open for MVP sprints, DevOps setups, and technical partnerships.</p>
+          <p class="status-note"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Open for MVP sprints, DevOps setups, and technical partnerships.</span></p>
         </div>
         <div class="hero-frame">
           <img src="./assets/flynixes-post-visual.jpg" alt="Architecture diagram showing MVP and Apps, Cloud and DevOps, and Scalable Systems pillars">
@@ -552,9 +611,9 @@
     <section id="services" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker mono">// CORE CAPABILITIES</span>
-          <h2>Engineering built for production, not just demos</h2>
-          <p class="section-intro">Clean application code paired with solid Linux and DevOps fundamentals from day one.</p>
+          <span class="section-kicker mono" data-i18n="services.kicker">// CORE CAPABILITIES</span>
+          <h2 data-i18n="services.h2">Engineering built for production, not just demos</h2>
+          <p class="section-intro" data-i18n="services.intro">Clean application code paired with solid Linux and DevOps fundamentals from day one.</p>
         </div>
 
         <div class="bento">
@@ -566,10 +625,16 @@
               <li>GitHub Actions workflows with smoke tests &amp; validation</li>
               <li>Nginx reverse proxy, SSL &amp; Ubuntu/Linux server hardening</li>
             </ul>
-            <pre class="terminal"><code># Sample CI/CD readiness checklist
+            <div class="term-wrap" dir="ltr">
+              <div class="term-bar">
+                <span class="mono">ci-readiness.yml</span>
+                <button type="button" class="copy-btn" data-copy-target="devops-snippet">Copy</button>
+              </div>
+              <pre class="terminal" id="devops-snippet"><code># Sample CI/CD readiness checklist
 - docker build --target prod .
 - healthcheck: /health + pg_isready
 - ci: kubeconform + smoke tests pass</code></pre>
+            </div>
           </article>
 
           <article class="bento-card">
@@ -595,12 +660,81 @@
       </div>
     </section>
 
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker mono" data-i18n="arch.kicker">// INTERACTIVE ARCHITECTURE BLUEPRINTS</span>
+          <h2 data-i18n="arch.h2">How we wire systems for reliability</h2>
+          <p class="section-intro" data-i18n="arch.intro">Switch between our three verified public setups to see how traffic, containers, CI checks, and monitoring connect.</p>
+        </div>
+
+        <div class="arch-shell tabs">
+          <div class="tablist" focusgroup="tablist nomemory" aria-label="Architecture blueprints">
+            <button type="button" id="arch-docker" aria-selected="true" focusgroupstart>3-Tier Docker Stack</button>
+            <button type="button" id="arch-k8s" aria-selected="false">Kubernetes + CI</button>
+            <button type="button" id="arch-obs" aria-selected="false">Microservices + Alerts</button>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="arch-docker" tabindex="0">
+            <div class="flow-row" aria-label="Traffic flow">
+              <span class="flow-node">HTTPS Client</span><span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-node">Nginx Reverse Proxy</span><span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-node">Gunicorn API (non-root)</span><span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-node">PostgreSQL (Volume)</span>
+            </div>
+            <div class="arch-meta">
+              <div class="arch-box"><strong>Included Safeguards</strong><p>Multi-stage Python slim image, <code>pg_isready</code> &amp; <code>/health</code> checks, plus GitHub Actions CI build verification.</p></div>
+              <div class="arch-box"><strong>Best For</strong><p>Founders moving an app off localhost or a messy single-server script into repeatable container deployments.</p></div>
+            </div>
+            <div class="cta-row" style="margin-block-end:0;">
+              <a href="./case-studies.html" class="btn btn-secondary">Read Full Case Study →</a>
+              <a href="#inquiry" class="btn btn-primary" data-select-radio="fx-devops" data-prefill-brief="Architecture requested: 3-Tier Docker Stack (Nginx + API + PostgreSQL + CI)">Request This Architecture</a>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="arch-k8s" hidden>
+            <div class="flow-row" aria-label="Deployment flow">
+              <span class="flow-node">Git Push</span><span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-node">GitHub Actions</span><span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-node">kubeconform Check</span><span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-node">K8s Deployment (2x) + PVC</span>
+            </div>
+            <div class="arch-meta">
+              <div class="arch-box"><strong>Included Safeguards</strong><p>Namespace isolation, ConfigMap/Secret separation, readiness &amp; liveness probes, and explicit resource limits.</p></div>
+              <div class="arch-box"><strong>Best For</strong><p>Growing teams preparing for multi-replica reliability without broken YAML rollouts.</p></div>
+            </div>
+            <div class="cta-row" style="margin-block-end:0;">
+              <a href="./case-studies.html" class="btn btn-secondary">Read Full Case Study →</a>
+              <a href="#inquiry" class="btn btn-primary" data-select-radio="fx-partner" data-prefill-brief="Architecture requested: Kubernetes Deployment with automated kubeconform CI">Request This Architecture</a>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="arch-obs" hidden>
+            <div class="flow-row" aria-label="Observability flow">
+              <span class="flow-node">11 Microservices</span><span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-node">Prometheus Scrape</span><span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-node">Grafana Dashboards</span><span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-node">Alertmanager</span>
+            </div>
+            <div class="arch-meta">
+              <div class="arch-box"><strong>Included Safeguards</strong><p>Centralized CPU, memory, and availability telemetry with automated alert rules before customers report downtime.</p></div>
+              <div class="arch-box"><strong>Best For</strong><p>Multi-service apps needing clear operational visibility before traffic spikes.</p></div>
+            </div>
+            <div class="cta-row" style="margin-block-end:0;">
+              <a href="./case-studies.html" class="btn btn-secondary">Read Full Case Study →</a>
+              <a href="#inquiry" class="btn btn-primary" data-select-radio="fx-partner" data-prefill-brief="Architecture requested: Microservices Monitoring (Prometheus + Grafana + Alertmanager)">Request This Architecture</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="packages" class="section" style="background: rgba(11, 22, 41, 0.7);">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker mono">// ENGAGEMENT MODELS</span>
-          <h2>Clear ways to work together</h2>
-          <p class="section-intro">Pick the track that fits your stage — we send a tailored milestone plan and transparent quote after a brief discovery chat.</p>
+          <span class="section-kicker mono" data-i18n="pkg.kicker">// ENGAGEMENT MODELS</span>
+          <h2 data-i18n="pkg.h2">Clear ways to work together</h2>
+          <p class="section-intro" data-i18n="pkg.intro">Pick the track that fits your stage — we send a tailored milestone plan and transparent quote after a brief discovery chat.</p>
         </div>
 
         <div class="cards-3">
@@ -648,9 +782,9 @@
     <section id="work" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker mono">// VERIFIED PUBLIC WORK</span>
-          <h2>Inspect real code &amp; active product concepts</h2>
-          <p class="section-intro">Every repository below is public — zero fabricated client logos or private dead links.</p>
+          <span class="section-kicker mono" data-i18n="work.kicker">// VERIFIED PUBLIC WORK</span>
+          <h2 data-i18n="work.h2">Inspect real code &amp; active product concepts</h2>
+          <p class="section-intro" data-i18n="work.intro">Every repository below is public — zero fabricated client logos or private dead links.</p>
         </div>
 
         <div class="cards-3">
@@ -697,9 +831,9 @@
     <section id="estimator" class="section" style="background: rgba(11, 22, 41, 0.55);">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker mono">// INTERACTIVE SCOPE ESTIMATOR</span>
-          <h2>Plan your deliverables in 30 seconds</h2>
-          <p class="section-intro">Choose your engineering track and optional modules to generate a tailored scope summary, then attach it directly to your inquiry.</p>
+          <span class="section-kicker mono" data-i18n="est.kicker">// INTERACTIVE SCOPE ESTIMATOR</span>
+          <h2 data-i18n="est.h2">Plan your deliverables in 30 seconds</h2>
+          <p class="section-intro" data-i18n="est.intro">Choose your engineering track and optional modules to generate a tailored scope summary, then attach it directly to your inquiry.</p>
         </div>
 
         <div class="est-shell" id="scope-estimator">
@@ -746,8 +880,8 @@
     <section id="faq" class="section" style="background: rgba(11, 22, 41, 0.7);">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker mono">// FAQ</span>
-          <h2>Common questions before we kick off</h2>
+          <span class="section-kicker mono" data-i18n="faq.kicker">// FAQ</span>
+          <h2 data-i18n="faq.h2">Common questions before we kick off</h2>
         </div>
         <div class="faq-list">
           <details>
@@ -773,9 +907,12 @@
     <section id="inquiry" class="section">
       <div class="container form-layout">
         <div>
-          <span class="section-kicker mono">// START A PROJECT</span>
-          <h2 id="inquiry-heading">Let’s map out your build</h2>
-          <p class="section-intro">Send a brief summary of your product, infrastructure, or timeline and we’ll respond with clear next steps.</p>
+          <span class="section-kicker mono" data-i18n="inq.kicker">// START A PROJECT</span>
+          <h2 id="inquiry-heading" data-i18n="inq.h2">Let’s map out your build</h2>
+          <p class="section-intro" data-i18n="inq.intro">Send a brief summary of your product, infrastructure, or timeline — or reach us directly on WhatsApp for a quick reply.</p>
+          <div class="cta-row" style="margin-block-start:1.25rem;">
+            <a href="https://wa.me/201069813210?text=Hi%20Flynixes%20Tech%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="inq.wa">Chat on WhatsApp</a>
+          </div>
         </div>
 
         <div class="form-card">
@@ -788,7 +925,7 @@
             </div>
 
             <fieldset>
-              <legend>What do you need help with?</legend>
+              <legend data-i18n="form.legend">What do you need help with?</legend>
               <div class="radio-row">
                 <input type="radio" id="fx-devops" name="service" value="Docker / CI/CD / Linux Setup" checked>
                 <label for="fx-devops">Docker / CI/CD / Linux Setup</label>
@@ -804,7 +941,7 @@
             </fieldset>
 
             <div class="field">
-              <label for="fx-name">Full Name <span aria-hidden="true">*</span></label>
+              <label for="fx-name" data-i18n="form.name">Full Name <span aria-hidden="true">*</span></label>
               <input type="text" id="fx-name" name="name" required autocomplete="name" enterkeyhint="next" data-error="fx-name-err">
               <div id="fx-name-err" class="error-msg">
                 <span role="img" aria-label="Error">❌</span> Please enter your name.
@@ -812,7 +949,7 @@
             </div>
 
             <div class="field">
-              <label for="fx-email">Work Email <span aria-hidden="true">*</span></label>
+              <label for="fx-email" data-i18n="form.email">Work Email <span aria-hidden="true">*</span></label>
               <span id="fx-email-hint" class="hint">Format: you@company.com</span>
               <input type="email" id="fx-email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="fx-email-hint" data-error="fx-email-err">
               <div id="fx-email-err" class="error-msg">
@@ -821,14 +958,14 @@
             </div>
 
             <div class="field">
-              <label for="fx-brief">Project Summary &amp; Timeline <span aria-hidden="true">*</span></label>
+              <label for="fx-brief" data-i18n="form.brief">Project Summary &amp; Timeline <span aria-hidden="true">*</span></label>
               <textarea id="fx-brief" name="brief" required maxlength="600" data-error="fx-brief-err"></textarea>
               <div id="fx-brief-err" class="error-msg">
                 <span role="img" aria-label="Error">❌</span> Please add a brief description of your project.
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary">Prepare Project Inquiry</button>
+            <button type="submit" class="btn btn-primary" data-i18n="inq.btn">Prepare Project Inquiry</button>
 
             <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
           </form>
@@ -853,5 +990,6 @@
 
   <script src="./shared-form.js?v=2" defer></script>
   <script src="./demo.js?v=3" defer></script>
+  <script src="./studio-ui.js?v=5" defer></script>
 </body>
 </html>

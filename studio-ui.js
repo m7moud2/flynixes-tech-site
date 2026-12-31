@@ -1,0 +1,148 @@
+(() => {
+  'use strict';
+
+  // 1) Copy button for code/YAML snippet inside Services Bento card
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    const defaultLabel = btn.textContent;
+    btn.addEventListener('click', async () => {
+      const target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!target) return;
+      const text = target.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = document.documentElement.lang === 'ar' ? 'تم النسخ ✓' : 'Copied ✓';
+      } catch (_) {
+        btn.textContent = document.documentElement.lang === 'ar' ? 'انسخ يدوياً' : 'Select & copy';
+      }
+      setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+    });
+  });
+
+  // 2) Pre-fill inquiry form from Architecture Explorer CTAs
+  document.querySelectorAll('[data-prefill-brief]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const radioId = link.getAttribute('data-select-radio');
+      const radio = radioId ? document.getElementById(radioId) : null;
+      if (radio) radio.checked = true;
+      const brief = document.getElementById('fx-brief');
+      const text = link.getAttribute('data-prefill-brief');
+      if (brief && text) {
+        brief.value = `${text}\nGoal / timeline: `;
+      }
+    });
+  });
+
+  // 3) EN / AR Instant Language Switcher (persisted in localStorage)
+  const dict = {
+    en: {
+      'nav.services': 'Services',
+      'nav.arch': 'Blueprints',
+      'nav.packages': 'Packages',
+      'nav.cases': 'Case Studies',
+      'nav.start': 'Start a Project',
+      'hero.eyebrow': 'Cairo, Egypt · Remote Worldwide',
+      'hero.h1': 'From Idea to Production — Software & Cloud That Actually Ship',
+      'hero.lead': 'Flynixes Tech partners with startup founders and engineering teams to build MVPs, custom web/mobile apps, and automated Docker, Linux, and CI/CD infrastructure without heavy agency overhead.',
+      'hero.cta1': 'Request a Project Scope',
+      'hero.cta2': 'Capabilities Sheet (PDF)',
+      'hero.status': 'Open for MVP sprints, DevOps setups, and technical partnerships.',
+      'services.kicker': '// CORE CAPABILITIES',
+      'services.h2': 'Engineering built for production, not just demos',
+      'services.intro': 'Clean application code paired with solid Linux and DevOps fundamentals from day one.',
+      'arch.kicker': '// INTERACTIVE ARCHITECTURE BLUEPRINTS',
+      'arch.h2': 'How we wire systems for reliability',
+      'arch.intro': 'Switch between our three verified public setups to see how traffic, containers, CI checks, and monitoring connect.',
+      'pkg.kicker': '// ENGAGEMENT MODELS',
+      'pkg.h2': 'Clear ways to work together',
+      'pkg.intro': 'Pick the track that fits your stage — we send a tailored milestone plan and transparent quote after a brief discovery chat.',
+      'est.kicker': '// INTERACTIVE SCOPE ESTIMATOR',
+      'est.h2': 'Plan your deliverables in 30 seconds',
+      'est.intro': 'Choose your engineering track and optional modules to generate a tailored scope summary, then attach it directly to your inquiry.',
+      'work.kicker': '// VERIFIED PUBLIC WORK',
+      'work.h2': 'Inspect real code & active product concepts',
+      'work.intro': 'Every repository below is public — zero fabricated client logos or private dead links.',
+      'faq.kicker': '// FAQ',
+      'faq.h2': 'Common questions before we kick off',
+      'inq.kicker': '// START A PROJECT',
+      'inq.h2': 'Let’s map out your build',
+      'inq.intro': 'Send a brief summary of your product, infrastructure, or timeline — or reach us directly on WhatsApp for a quick reply.',
+      'inq.wa': 'Chat on WhatsApp',
+      'inq.btn': 'Prepare Project Inquiry',
+      'form.legend': 'What do you need help with?',
+      'form.name': 'Full Name *',
+      'form.email': 'Work Email *',
+      'form.brief': 'Project Summary & Timeline *',
+      'toggle.label': 'عربي',
+    },
+    ar: {
+      'nav.services': 'الخدمات',
+      'nav.arch': 'المعماريات',
+      'nav.packages': 'الباقات',
+      'nav.cases': 'دراسات الحالة',
+      'nav.start': 'ابدأ مشروعك',
+      'hero.eyebrow': 'القاهرة، مصر · نعمل عن بُعد عالمياً',
+      'hero.h1': 'من الفكرة إلى التشغيل الفعلي — برمجيات وسحابة جاهزة للإطلاق',
+      'hero.lead': 'تساعد Flynixes Tech مؤسسي الشركات الناشئة والفرق التقنية في بناء MVPs وتطبيقات الويب والموبايل، وإعداد بنية Docker وLinux وCI/CD بدون تكلفة الوكالات الكبيرة.',
+      'hero.cta1': 'اطلب نطاق مشروعك',
+      'hero.cta2': 'ملف القدرات (PDF)',
+      'hero.status': 'متاحون حالياً لـ MVP Sprints وإعداد DevOps والشراكات التقنية.',
+      'services.kicker': '// القدرات الأساسية',
+      'services.h2': 'هندسة مبنية للتشغيل الفعلي، مش مجرد ديمو',
+      'services.intro': 'كود تطبيقي نظيف مع أساسيات Linux وDevOps قوية من اليوم الأول.',
+      'arch.kicker': '// مخططات معمارية تفاعلية',
+      'arch.h2': 'كيف نربط الأنظمة لتعمل باستقرار',
+      'arch.intro': 'بدّل بين ثلاثة مخططات حقيقية وموثّقة لدينا لترى كيف يتصل الترافيك والحاويات وفحوصات الـ CI والمراقبة.',
+      'pkg.kicker': '// باقات العمل',
+      'pkg.h2': 'طرق واضحة للتعاون معنا',
+      'pkg.intro': 'اختر المسار المناسب لمرحلتك — نرسل لك خطة مراحل واضحة وعرض سعر مخصص بعد دردشة قصيرة.',
+      'est.kicker': '// حاسبة نطاق العمل التفاعلية',
+      'est.h2': 'خطّط مخرجات مشروعك في 30 ثانية',
+      'est.intro': 'اختر المسار الهندسي والإضافات المطلوبة لتوليد ملخص نطاق جاهز وإرفاقه مباشرة في نموذج التواصل.',
+      'work.kicker': '// أعمال عامة موثّقة',
+      'work.h2': 'راجع كوداً حقيقياً ومشاريع قيد التطوير',
+      'work.intro': 'كل مستودع بالأسفل عام ومتاح للمراجعة — بدون شعارات عملاء وهمية أو روابط مكسورة.',
+      'faq.kicker': '// الأسئلة الشائعة',
+      'faq.h2': 'أسئلة مهمة قبل أن نبدأ',
+      'inq.kicker': '// ابدأ مشروعك',
+      'inq.h2': 'لنخطط بناء مشروعك القادم',
+      'inq.intro': 'أرسل ملخصاً سريعاً عن مشروعك أو بنيتك التحتية والمدة المطلوبة — أو راسلنا مباشرة على واتساب لرد سريع.',
+      'inq.wa': 'تواصل عبر واتساب',
+      'inq.btn': 'تجهيز طلب المشروع',
+      'form.legend': 'كيف يمكننا مساعدتك؟',
+      'form.name': 'الاسم الكامل *',
+      'form.email': 'البريد الإلكتروني للعمل *',
+      'form.brief': 'ملخص المشروع والمدة المتوقعة *',
+      'toggle.label': 'EN',
+    },
+  };
+
+  const langBtn = document.getElementById('lang-toggle');
+  const applyLang = (lang) => {
+    const safeLang = lang === 'ar' ? 'ar' : 'en';
+    document.documentElement.lang = safeLang;
+    document.documentElement.dir = safeLang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      const val = dict[safeLang]?.[key];
+      if (val) el.textContent = val;
+    });
+    if (langBtn) {
+      langBtn.textContent = dict[safeLang]['toggle.label'];
+      langBtn.setAttribute('aria-label', safeLang === 'ar' ? 'Switch language to English' : 'تبديل اللغة إلى العربية');
+    }
+    try {
+      localStorage.setItem('flynixes_lang', safeLang);
+    } catch (_) {
+      // Ignore private browsing storage restrictions
+    }
+  };
+
+  if (langBtn) {
+    let saved = 'en';
+    try { saved = localStorage.getItem('flynixes_lang') || 'en'; } catch (_) { saved = 'en'; }
+    if (saved === 'ar') applyLang('ar');
+    langBtn.addEventListener('click', () => {
+      applyLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+    });
+  }
+})();
