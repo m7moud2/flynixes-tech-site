@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://m7moud2.github.io/flynixes-tech-site/sitemap.xml
