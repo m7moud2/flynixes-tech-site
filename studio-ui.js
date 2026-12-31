@@ -68,6 +68,10 @@
       'inq.intro': 'Send a brief summary of your product, infrastructure, or timeline — or reach us directly on WhatsApp for a quick reply.',
       'inq.wa': 'Chat on WhatsApp',
       'inq.btn': 'Prepare Project Inquiry',
+      'readiness.kicker': '// FREE SELF-AUDIT',
+      'readiness.h2': 'Check your production readiness in 15 seconds',
+      'readiness.intro': 'Tick what your app already has running today to spot gaps before launch week.',
+      'readiness.cta': 'Send Gap Report to Inquiry',
       'form.legend': 'What do you need help with?',
       'form.name': 'Full Name *',
       'form.email': 'Work Email *',
@@ -108,6 +112,10 @@
       'inq.intro': 'أرسل ملخصاً سريعاً عن مشروعك أو بنيتك التحتية والمدة المطلوبة — أو راسلنا مباشرة على واتساب لرد سريع.',
       'inq.wa': 'تواصل عبر واتساب',
       'inq.btn': 'تجهيز طلب المشروع',
+      'readiness.kicker': '// فحص ذاتي مجاني',
+      'readiness.h2': 'افحص جاهزية مشروعك للتشغيل الفعلي في 15 ثانية',
+      'readiness.intro': 'علّم على ما يتوفر لديك حالياً لاكتشاف النواقص قبل أسبوع الإطلاق.',
+      'readiness.cta': 'أرسل تقرير النواقص لطلب العرض',
       'form.legend': 'كيف يمكننا مساعدتك؟',
       'form.name': 'الاسم الكامل *',
       'form.email': 'البريد الإلكتروني للعمل *',
@@ -144,5 +152,66 @@
     langBtn.addEventListener('click', () => {
       applyLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
     });
+  }
+
+  // 4) Interactive Production Readiness Self-Audit (v6)
+  const auditBox = document.getElementById('readiness-audit');
+  if (auditBox) {
+    const checks = [...auditBox.querySelectorAll('input[type="checkbox"][data-gap]')];
+    const scoreEl = document.getElementById('audit-score');
+    const meterEl = document.getElementById('audit-meter');
+    const badgeEl = document.getElementById('audit-badge');
+    const tipEl = document.getElementById('audit-tip');
+    const sendBtn = document.getElementById('audit-send');
+    const briefEl = document.getElementById('fx-brief');
+
+    const updateAudit = () => {
+      const total = checks.length;
+      const done = checks.filter((c) => c.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const isAr = document.documentElement.lang === 'ar';
+
+      if (scoreEl) scoreEl.textContent = `${pct}%`;
+      if (meterEl) meterEl.value = pct;
+
+      if (badgeEl && tipEl) {
+        if (pct === 100) {
+          badgeEl.textContent = isAr ? 'جاهز للإطلاق' : 'PRODUCTION READY';
+          badgeEl.dataset.level = 'high';
+          tipEl.textContent = isAr
+            ? 'ممتاز! مشروعك يغطي كل أساسيات الاستقرار والمراقبة.'
+            : 'Solid baseline — your deployment covers core stability and monitoring.';
+        } else if (pct >= 50) {
+          badgeEl.textContent = isAr ? 'يحتاج تقوية' : 'NEEDS HARDENING';
+          badgeEl.dataset.level = 'mid';
+          tipEl.textContent = isAr
+            ? `متبقي ${total - done} عناصر أساسية لتقليل مخاطر الأعطال.`
+            : `${total - done} core safeguard${total - done > 1 ? 's' : ''} missing before scaling confidently.`;
+        } else {
+          badgeEl.textContent = isAr ? 'مخاطر مرتفعة' : 'HIGH LAUNCH RISK';
+          badgeEl.dataset.level = 'low';
+          tipEl.textContent = isAr
+            ? `ينقصك ${total - done} أساسيات — نساعدك تغلقها خلال 1–2 أسبوع.`
+            : `${total - done} essentials missing — a 1–2 week DevOps sprint can close these gaps.`;
+        }
+      }
+    };
+
+    checks.forEach((c) => c.addEventListener('change', updateAudit));
+    langBtn?.addEventListener('click', updateAudit);
+
+    sendBtn?.addEventListener('click', () => {
+      const devopsRadio = document.getElementById('fx-devops');
+      if (devopsRadio) devopsRadio.checked = true;
+      const gaps = checks.filter((c) => !c.checked).map((c) => c.dataset.gap);
+      if (briefEl) {
+        briefEl.value = gaps.length
+          ? `Production Readiness Audit (${scoreEl?.textContent || ''})\nMissing items:\n- ${gaps.join('\n- ')}\nTarget timeline: `
+          : 'Production Readiness Audit (100%) — interested in ongoing DevOps/K8s support.\nTarget timeline: ';
+        briefEl.focus();
+      }
+    });
+
+    updateAudit();
   }
 })();
