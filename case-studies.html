@@ -128,6 +128,17 @@
     .cta-panel p { margin: 0; color: var(--muted); }
 
     footer { border-block-start: 1px solid var(--border); padding-block: 1.75rem; color: var(--muted); font-size: 0.92rem; background: #040914; }
+  
+    /* readability and mobile */
+    h1,h2,h3{text-wrap:balance}
+    p{text-wrap:pretty}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+    @media (max-width:640px){
+      .section{padding-block:2.5rem}
+      .cta-row .btn,.actions .btn{width:100%;justify-content:center;text-align:center}
+      .cols,.cards-3{grid-template-columns:1fr}
+    }
+    html[dir="rtl"] .cols ul{padding-inline-start:1.2rem}
   </style>
 </head>
 <body>
@@ -149,13 +160,13 @@
   </header>
 
   <main class="container">
-    <span class="kicker mono">// TECHNICAL CASE STUDIES</span>
-    <h1>Verified architectures you can inspect line by line</h1>
+    <span class="kicker mono">// REFERENCE ARCHITECTURES</span>
+    <h1>Reference architectures you can inspect line by line</h1>
     <p class="lead">Every blueprint below links to a public repository — showing how Flynixes Tech approaches containerization, CI/CD automation, Kubernetes reliability, and observability.</p>
 
     <article class="study featured">
       <div class="study-head">
-        <h2>01 · Production-Ready Docker 3-Tier Web Stack</h2>
+        <h2>01 · Docker 3-Tier Web Stack</h2>
         <div class="tag-row"><span class="tag mono">Docker</span><span class="tag mono">Nginx</span><span class="tag mono">Gunicorn</span><span class="tag mono">PostgreSQL</span></div>
       </div>
       <img class="study-visual" src="./assets/flynixes-post-docker.jpg" alt="Docker 3-Tier Stack diagram: Nginx, Gunicorn API, PostgreSQL, and GitHub Actions CI">
@@ -216,7 +227,7 @@
 
     <article class="study">
       <div class="study-head">
-        <h2>03 · Polyglot Microservices &amp; Observability Stack</h2>
+        <h2>03 · Microservices Deployment and a Separate Monitoring Stack</h2>
         <div class="tag-row"><span class="tag mono">Prometheus</span><span class="tag mono">Grafana</span><span class="tag mono">Alertmanager</span><span class="tag mono">Compose / K8s</span></div>
       </div>
       <img class="study-visual" src="./assets/flynixes-post-monitoring.jpg" alt="Monitoring and alerts graphic featuring Prometheus, Grafana, and Alertmanager">
@@ -228,8 +239,8 @@
         <div class="panel">
           <h3>// IMPLEMENTATION</h3>
           <ul>
-            <li>Deployment of 11 polyglot microservices via Docker Compose &amp; K8s (PVC for Redis Cart).</li>
-            <li>Paired Prometheus scraping, Grafana dashboards &amp; Alertmanager routing.</li>
+            <li>Deployment of Google’s Online Boutique demo (11 polyglot microservices) via Docker Compose &amp; K8s (PVC for Redis Cart).</li>
+            <li>Separate TaskFlow project: Prometheus scraping, Grafana dashboards &amp; Alertmanager.</li>
           </ul>
         </div>
         <div class="panel">
@@ -261,5 +272,17 @@
       <span><a href="https://www.linkedin.com/company/flynixes-tech/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="mailto:m7moud3bdelkawy@gmail.com">m7moud3bdelkawy@gmail.com</a></span>
     </div>
   </footer>
+<script>
+(()=>{const T={"Multi-stage python:3.12-slim image running as non-root.": "صورة python:3.12-slim متعددة المراحل بتشتغل من غير صلاحية root.","Nginx reverse proxy routing traffic to Flask/Gunicorn API.": "Nginx كـ reverse proxy بيوجه الطلبات لـ API مبني بـ Flask/Gunicorn.","PostgreSQL with persistent named volume & pg_isready check.": "PostgreSQL مع volume دائم وفحص pg_isready.","GitHub Actions CI pipeline verifying container builds & /health.": "GitHub Actions بيتأكد من بناء الـ containers ومن /health.","Namespace-isolated API + PostgreSQL manifests (ConfigMap, Secret, PVC).": "ملفات API وPostgreSQL معزولة في namespace (ConfigMap وSecret وPVC).","2-replica Deployment with readiness/liveness probes & resource limits.": "Deployment بنسختين مع readiness/liveness probes وحدود للموارد.","Automated YAML schema validation in CI via kubeconform.": "فحص تلقائي لملفات YAML في الـ CI باستخدام kubeconform.","Deployment of Google’s Online Boutique demo (11 polyglot microservices) via Docker Compose & K8s (PVC for Redis Cart).": "نشر تطبيق Online Boutique التجريبي من Google (11 خدمة) بـ Docker Compose وK8s (مع PVC لـ Redis).","Separate TaskFlow project: Prometheus scraping, Grafana dashboards & Alertmanager.": "مشروع TaskFlow منفصل: Prometheus وGrafana وAlertmanager.", "Reference architectures you can inspect line by line": "نماذج معمارية تقدر تراجعها سطر بسطر", "// REFERENCE ARCHITECTURES": "// نماذج مرجعية", "Every blueprint below links to a public repository — showing how Flynixes Tech approaches containerization, CI/CD automation, Kubernetes reliability, and observability.": "كل نموذج تحت مربوط بمستودع عام يوضح طريقتنا في الـ containers وأتمتة CI/CD وKubernetes والمراقبة.", "01 · Docker 3-Tier Web Stack": "01 · تطبيق ويب 3 طبقات بـ Docker", "02 · Declarative Kubernetes Deployment with CI Validation": "02 · نشر Kubernetes مع فحص في الـ CI", "03 · Microservices Deployment and a Separate Monitoring Stack": "03 · نشر Microservices ومشروع مراقبة منفصل", "// PROBLEM": "المشكلة", "// IMPLEMENTATION": "التنفيذ", "// VALUE FOR CLIENTS": "الفايدة للعميل", "Web apps deployed directly on a single host frequently fail across environments, run as root, and lack automated health checks or reproducible builds.": "التطبيقات المنشورة مباشرة على سيرفر واحد كتير بتقع لما البيئة تتغير، وبتشتغل بصلاحية root، ومن غير فحص صحة أو build ثابت.", "Manual manifest edits and missing health probes cause broken rollouts, lost pod state, and silent outages in cluster deployments.": "التعديل اليدوي للـ manifests وغياب الـ probes بيسبب نشر فاشل وأعطال محدش بياخد باله منها.", "Running multiple services without centralized metrics and alerts forces teams to discover outages only after customers report them.": "تشغيل خدمات كتير من غير مراقبة وتنبيهات بيخلي الفريق يعرف العطل من شكاوى العملاء.", "One-command local & server startup, smaller attack surface, persistent data safety, and automated build verification before deployment.": "تشغيل بأمر واحد، ومساحة هجوم أقل، وبيانات محفوظة، وفحص تلقائي للـ build قبل النشر.", "Bad manifests are caught automatically in CI before touching the cluster, and workloads recover cleanly with defined resource guardrails.": "أخطاء الـ manifests بتتمسك في الـ CI قبل ما توصل للـ cluster، والخدمات ليها حدود موارد واضحة.", "Proactive visibility into service health and resource behavior across distributed containers before downtime impacts users.": "رؤية مبكرة لصحة الخدمات والموارد قبل ما العطل يأثر على المستخدمين.", "Need a similar setup or MVP built cleanly?": "محتاج إعداد مشابه أو MVP؟"};
+const els=[...document.querySelectorAll('h1,h2,h3,p,li,.kicker')].map(e=>[e,e.textContent.trim().replace(/\s+/g,' '),e.innerHTML]).filter(([,t])=>T[t]).map(([e,t,h])=>[e,h,T[t]]);
+const b=document.createElement('button');b.type='button';b.className='btn';
+b.style.cssText='display:block;margin-block:1rem;margin-inline-start:auto;cursor:pointer';
+const set=l=>{const ar=l==='ar';els.forEach(([e,en,a])=>{if(ar)e.textContent=a;else e.innerHTML=en});
+document.documentElement.lang=l;document.documentElement.dir=ar?'rtl':'ltr';b.textContent=ar?'English':'عربي';
+try{localStorage.setItem('flynixes_lang',l)}catch(_){}};
+b.onclick=()=>set(document.documentElement.lang==='ar'?'en':'ar');
+document.querySelector('main').prepend(b);
+let s='en';try{s=localStorage.getItem('flynixes_lang')||'en'}catch(_){}set(s);})();
+</script>
 </body>
 </html>

@@ -175,7 +175,19 @@
       .sheet { border: 0; border-radius: 0; padding: 8mm; max-inline-size: 100%; background: #0e1c34 !important; }
       .box, .repo-card, .process-grid, .cta-bar { break-inside: avoid; page-break-inside: avoid; background: #081224 !important; }
     }
+  
+    /* readability and mobile */
+    h1,h2,h3{text-wrap:balance}
+    p{text-wrap:pretty}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+    @media (max-width:640px){
+      .section{padding-block:2.5rem}
+      .cta-row .btn,.actions .btn{width:100%;justify-content:center;text-align:center}
+      .cols,.cards-3{grid-template-columns:1fr}
+    }
+    html[dir="rtl"] .cols ul{padding-inline-start:1.2rem}
   </style>
+<style>@media print{.no-print{display:none!important}}</style>
 </head>
 <body>
   <div class="toolbar">
@@ -262,7 +274,7 @@
       <div class="repo-card">
         <div>
           <strong>online-boutique-deployment</strong>
-          <span>Microservices + Prometheus/Grafana</span>
+          <span>Online Boutique microservices deployment</span>
         </div>
         <a href="https://github.com/m7moud2/online-boutique-deployment" target="_blank" rel="noopener noreferrer">View Repo →</a>
       </div>
@@ -314,5 +326,17 @@
   <button type="button" class="btn btn-primary fab-print no-print" id="fab-print-btn">Save / Print PDF</button>
 
   <script src="./print.js?v=3" defer></script>
+<script>
+(()=>{const T={"Custom Software, MVP & Cloud/DevOps Engineering": "برمجيات مخصصة وMVP وهندسة Cloud/DevOps", "Led by Mahmoud Abdelkawy": "بقيادة محمود عبدالقوي", "Cairo, Egypt · Remote Worldwide": "القاهرة، مصر · شغل عن بعد", "// ENGAGEMENT PACKAGES": "الباقات", "RECOMMENDED · FASTEST ROI": "موصى بها · أسرع عائد", "1–2 weeks · Custom Quote": "أسبوع لأسبوعين · سعر حسب المشروع", "FOR FOUNDERS": "للمؤسسين", "3–6 weeks · Custom Quote": "3 لـ 6 أسابيع · سعر حسب المشروع", "SCALING": "للتوسع", "1–3 weeks · Custom Quote": "أسبوع لـ 3 أسابيع · سعر حسب المشروع", "Multi-stage Dockerfile, Compose, Nginx/SSL, GitHub Actions CI/CD, Linux hardening, backups & handover docs.": "Dockerfile متعدد المراحل وCompose وNginx/SSL وCI/CD بـ GitHub Actions وتأمين Linux ونسخ احتياطي وتوثيق للتسليم.", "Architecture scope, Flutter/Web app UI, backend API, relational DB & live containerized deployment.": "تحديد المعمارية، وواجهة Flutter أو ويب، وAPI، وقاعدة بيانات، ونشر فعلي بـ containers.", "Declarative manifests, PVCs, Probes, kubeconform CI validation, Prometheus, Grafana & Alertmanager.": "ملفات Kubernetes وPVC وprobes وفحص kubeconform ومراقبة بـ Prometheus وGrafana وAlertmanager.", "// HOW WE WORK": "طريقة الشغل", "Clear milestones, stack & fixed quote before coding.": "مراحل واضحة وتقنيات وسعر ثابت قبل البرمجة.", "Modular code & regular working preview updates.": "كود منظم ونسخ تجريبية بشكل منتظم.", "Docker builds, smoke tests & verified deployment.": "بناء Docker واختبارات سريعة ونشر متأكدين منه.", "100% client repo ownership, docs & optional retainer.": "الكود ملكك 100% مع التوثيق ودعم اختياري.", "// VERIFIED PUBLIC REPOSITORIES & VENTURES": "المستودعات العامة والمنتجات", "100% client code & infrastructure ownership · 50% kickoff / 50% on verified handover.": "الكود والبنية ملكك 100% · 50% في البداية و50% عند التسليم."};
+const els=[...document.querySelectorAll('h1,h2,h3,p,li,span')].map(e=>[e,e.textContent.trim().replace(/\s+/g,' '),e.innerHTML]).filter(([,t])=>T[t]).map(([e,t,h])=>[e,h,T[t]]);
+const b=document.createElement('button');b.type='button';b.className='btn';
+b.style.cssText='display:block;margin-block:1rem;margin-inline-start:auto;cursor:pointer';
+const set=l=>{const ar=l==='ar';els.forEach(([e,en,a])=>{if(ar)e.textContent=a;else e.innerHTML=en});
+document.documentElement.lang=l;document.documentElement.dir=ar?'rtl':'ltr';b.textContent=ar?'English':'عربي';
+try{localStorage.setItem('flynixes_lang',l)}catch(_){}};
+b.onclick=()=>set(document.documentElement.lang==='ar'?'en':'ar');
+b.className='btn no-print';(document.querySelector('main')||document.body).prepend(b);
+let s='en';try{s=localStorage.getItem('flynixes_lang')||'en'}catch(_){}set(s);})();
+</script>
 </body>
 </html>

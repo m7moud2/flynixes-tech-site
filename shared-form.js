@@ -265,12 +265,14 @@
       const bodyLines = entries.map(([k, v]) => `${k}: ${v}`);
       const mailtoHref = `mailto:${recipient}?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
 
+      const ar = document.documentElement.dir === 'rtl';
+      const showFallback = () => {
       if (statusBox) {
         statusBox.textContent = '';
         const p = document.createElement('p');
         p.textContent = isRTL
-          ? `تم تجهيز طلبك لـ ${brandName} بنجاح. لإرساله مباشرة الآن (قبل ربط السيرفر/Formspree)، اضغط الزر أدناه لفتحه في بريدك أو راسلنا على LinkedIn.`
-          : `Your ${brandName} request is ready! To send it directly right now (before connecting a backend/Formspree endpoint), click below to open it in your email app or message us on LinkedIn.`;
+          ? `تم تجهيز طلبك لـ ${brandName} بنجاح. لسه ما اتبعتش: اضغط الزر عشان تبعته من بريدك، أو راسلنا على LinkedIn.`
+          : `Your ${brandName} request is ready! It has not been sent yet: click below to send it from your email app, or message us on LinkedIn.`;
 
         const actions = document.createElement('div');
         actions.className = 'status-actions';
@@ -296,11 +298,25 @@
         statusBox.focus();
       }
 
-      if (submitBtn) {
-        setTimeout(() => {
-          submitBtn.disabled = false;
-        }, 1200);
-      }
+      };
+
+      fetch('https://formcarry.com/s/qu_G6PsUb7z', {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(entries))
+      })
+        .then((res) => res.json())
+        .then((res) => {
+          if (res.code !== 200) throw new Error(res.message);
+          form.reset();
+          if (statusBox) {
+            statusBox.textContent = ar ? 'وصلنا طلبك، وهنرد عليك على الإيميل.' : 'Your inquiry was sent. We will reply by email.';
+            statusBox.hidden = false;
+            statusBox.focus();
+          }
+        })
+        .catch(showFallback)
+        .finally(() => { if (submitBtn) submitBtn.disabled = false; });
     });
   });
 })();

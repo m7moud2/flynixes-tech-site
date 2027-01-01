@@ -603,7 +603,19 @@
     @media (pointer: coarse) {
       input[type="text"], input[type="email"], textarea, .btn, summary { min-block-size: 52px; }
     }
+  
+    /* readability and mobile */
+    h1,h2,h3{text-wrap:balance}
+    p{text-wrap:pretty}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+    @media (max-width:640px){
+      .section{padding-block:2.5rem}
+      .cta-row .btn,.actions .btn{width:100%;justify-content:center;text-align:center}
+      .cols,.cards-3{grid-template-columns:1fr}
+    }
+    html[dir="rtl"] .cols ul{padding-inline-start:1.2rem}
   </style>
+  <link rel="stylesheet" href="./redesign.css">
 </head>
 <body>
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
@@ -632,10 +644,8 @@
       <section class="container hero">
         <div>
           <span class="eyebrow mono" data-i18n="hero.eyebrow">Cairo, Egypt · Remote Worldwide</span>
-          <h1 id="main-heading" tabindex="-1" data-i18n="hero.h1">From Idea to Production — Software &amp; Cloud That Actually Ship</h1>
-          <p class="lead" data-i18n="hero.lead">
-            <strong>Flynixes Tech</strong> partners with startup founders and engineering teams to build MVPs, custom web/mobile apps, and automated Docker, Linux, and CI/CD infrastructure without heavy agency overhead.
-          </p>
+          <h1 id="main-heading" tabindex="-1" data-i18n="hero.h1">Ship your app with deployments you can repeat</h1>
+          <p class="lead" data-i18n="hero.lead">Flynixes Tech sets up Docker, CI/CD, Linux and monitoring for startups and engineering teams, and builds MVPs when you need the product too.</p>
           <div class="cta-row">
             <a href="#inquiry" class="btn btn-primary" data-i18n="hero.cta1">Request a Project Scope</a>
             <a href="./services.html" class="btn btn-secondary" data-i18n="hero.cta2">Capabilities Sheet (PDF)</a>
@@ -725,7 +735,7 @@
           <div class="tablist" focusgroup="tablist nomemory" aria-label="Architecture blueprints">
             <button type="button" id="arch-docker" aria-selected="true" focusgroupstart>3-Tier Docker Stack</button>
             <button type="button" id="arch-k8s" aria-selected="false">Kubernetes + CI</button>
-            <button type="button" id="arch-obs" aria-selected="false">Microservices + Alerts</button>
+            <button type="button" id="arch-obs" aria-selected="false">Monitoring + Alerts</button>
           </div>
 
           <div role="tabpanel" aria-labelledby="arch-docker" tabindex="0">
@@ -782,6 +792,17 @@
       </div>
     </section>
 
+    <section id="review" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="review.h2">Start with a deployment review</h2>
+          <p class="section-intro" data-i18n="review.intro">In one or two days we check how your app is deployed, then give you a written list of risks and a plan to fix them.</p>
+          <p class="section-intro" data-i18n="review.fee">A small fixed fee, deducted from the DevOps package if you continue with us.</p>
+        </div>
+        <a href="#inquiry" class="btn btn-primary" data-i18n="review.cta">Request a deployment review</a>
+      </div>
+    </section>
+
     <section id="packages" class="section" style="background: rgba(11, 22, 41, 0.7);">
       <div class="container">
         <div class="section-head">
@@ -818,15 +839,15 @@
           </article>
 
           <article class="pkg-card">
-            <span class="pkg-meta mono">ONGOING</span>
-            <h3>K8s &amp; Technical Support</h3>
-            <p>Best for growing products needing orchestration, monitoring, or steady hands.</p>
+            <span class="pkg-meta mono">MONTHLY</span>
+            <h3>Monthly Care</h3>
+            <p>A set number of hours each month to monitor, update and fix your setup.</p>
             <ul>
               <li>Kubernetes manifests &amp; probes</li>
               <li>Prometheus, Grafana &amp; Alertmanager</li>
-              <li>Linux troubleshooting &amp; maintenance</li>
+              <li>Linux updates &amp; troubleshooting</li>
             </ul>
-            <a href="#inquiry" class="btn btn-secondary" data-select-radio="fx-partner">Discuss Partnership</a>
+            <a href="#inquiry" class="btn btn-secondary" data-select-radio="fx-partner">Ask about monthly care</a>
           </article>
         </div>
       </div>
@@ -836,8 +857,8 @@
       <div class="container">
         <div class="section-head">
           <span class="section-kicker mono" data-i18n="work.kicker">// VERIFIED PUBLIC WORK</span>
-          <h2 data-i18n="work.h2">Inspect real code &amp; active product concepts</h2>
-          <p class="section-intro" data-i18n="work.intro">Every repository below is public — zero fabricated client logos or private dead links.</p>
+          <h2 data-i18n="work.h2">Code you can inspect</h2>
+          <p class="section-intro" data-i18n="work.intro">Public repositories behind our engineering work.</p>
         </div>
 
         <div class="cards-3">
@@ -854,10 +875,10 @@
             <a href="https://github.com/m7moud2/k8s-first-app" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
           </article>
           <article class="work-card">
-            <h3>Microservices &amp; Monitoring</h3>
-            <p>Polyglot Docker Compose &amp; K8s deployment paired with Prometheus, Grafana, and Alertmanager.</p>
+            <h3>Monitoring &amp; Alerting Stack</h3>
+            <p>Docker Compose setup with Prometheus, Grafana and Alertmanager in the TaskFlow repository.</p>
             <div class="tag-row"><span class="tag mono">Prometheus</span><span class="tag mono">Grafana</span></div>
-            <a href="https://github.com/m7moud2/online-boutique-deployment" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+            <a href="https://github.com/m7moud2/taskflow-docker-api" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
           </article>
           <article class="work-card">
             <h3>ApexPOS Live Demo</h3>
@@ -865,14 +886,25 @@
             <div class="tag-row"><span class="tag mono">Web App</span><span class="tag mono">POS UI</span></div>
             <a href="https://github.com/m7moud2/apexpos-live-demo" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ventures" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="ventures.h2">Our product concepts</h2>
+          <p class="section-intro" data-i18n="ventures.intro">Early ideas we are designing ourselves. They are not client projects.</p>
+        </div>
+        <div class="cards-3">
           <article class="work-card">
-            <h3>TapGo | تاب جو (Venture)</h3>
+            <h3>TapGo | تاب جو</h3>
             <p>Smart Mobility &amp; Transit FinTech product design unifying Metro, Monorail &amp; BRT ticketing.</p>
             <div class="tag-row"><span class="tag mono">FinTech</span><span class="tag mono">Mobility</span></div>
             <a href="https://m7moud2.github.io/tapgo-egypt/" target="_blank" rel="noopener noreferrer">Visit Live Site →</a>
           </article>
           <article class="work-card">
-            <h3>EjariApp | إيجاري (Venture)</h3>
+            <h3>EjariApp | إيجاري</h3>
             <p>PropTech residential leasing concept connecting landlords and tenants with transparent workflows.</p>
             <div class="tag-row"><span class="tag mono">PropTech</span><span class="tag mono">UX</span></div>
             <a href="https://m7moud2.github.io/ejariapp-egypt/" target="_blank" rel="noopener noreferrer">Visit Live Site →</a>
@@ -938,7 +970,9 @@
           <p class="section-intro" data-i18n="readiness.intro">Tick what your app already has running today to spot gaps before launch week.</p>
         </div>
 
-        <div class="audit-shell" id="readiness-audit">
+        <details>
+<summary class="btn btn-secondary" data-i18n="readiness.open">Open the self-audit</summary>
+<div class="audit-shell" id="readiness-audit">
           <div class="audit-list">
             <label class="audit-item"><input type="checkbox" data-gap="Multi-stage non-root Dockerfile" checked> Multi-stage non-root Dockerfile</label>
             <label class="audit-item"><input type="checkbox" data-gap="Nginx reverse proxy &amp; HTTPS/SSL" checked> Nginx reverse proxy &amp; HTTPS / SSL</label>
@@ -956,6 +990,7 @@
             <a href="#inquiry" id="audit-send" class="btn btn-primary" data-i18n="readiness.cta">Send Gap Report to Inquiry</a>
           </div>
         </div>
+</details>
       </div>
     </section>
 
@@ -1070,8 +1105,8 @@
     </div>
   </footer>
 
-  <script src="./shared-form.js?v=2" defer></script>
+  <script src="./shared-form.js?v=4" defer></script>
   <script src="./demo.js?v=3" defer></script>
-  <script src="./studio-ui.js?v=6" defer></script>
+  <script src="./studio-ui.js?v=8" defer></script>
 </body>
 </html>
